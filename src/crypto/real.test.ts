@@ -24,7 +24,11 @@ describe('the real source', () => {
 
   it('returns repeated provider output unchanged', () => {
     const repeat = new Uint8Array(KEY_BYTES).fill(37);
-    const provider = vi.spyOn(globalThis.crypto, 'getRandomValues').mockReturnValue(repeat);
+    const provider = vi.spyOn(globalThis.crypto, 'getRandomValues').mockImplementation((view) => {
+      if (!(view instanceof Uint8Array)) throw new TypeError('Expected a byte buffer');
+      view.set(repeat);
+      return view;
+    });
     try {
       expect(realKey()).toEqual(repeat);
       expect(realKey()).toEqual(repeat);
