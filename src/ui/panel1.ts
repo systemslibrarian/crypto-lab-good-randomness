@@ -7,12 +7,8 @@
  * steps — and the fastest way to make somebody accept it is to let them watch it
  * happen twice.
  *
- * THE DICE ARE NOT PLASTIC, AND THE PAGE SAYS SO. Rolling dice on a screen and
- * claiming the physics is unguessable would be a lie: these come from
- * `crypto.getRandomValues`. The honest version is better teaching anyway, and it is
- * what the panel prints — the browser rolls them, and the reason they are still
- * unguessable goes back to physical events the operating system measured. That
- * sentence is the one the rest of the lab hangs on.
+ * The dice use the browser's cryptographic random source.
+ * Web Crypto leaves the choice of entropy source to the implementation.
  *
  * WHY THE RECIPE BOX TAKES A WORD AND NOT A NUMBER. "Seed" is the jargon this lab
  * is building up to, so the control is called a recipe and takes anything. A reader
@@ -89,10 +85,9 @@ export function mountPanel1(): void {
     // real rolls can match, and a page that treated a match as a fault would be
     // teaching that randomness means never repeating.
     const detail = [
-      'These five came from the browser’s own random source. You cannot work out the ' +
-        'next five from them, and neither can anybody else — the bits underneath go back ' +
-        'to physical events your machine measured, which is the one place in the whole ' +
-        'stack where anything unguessable enters.',
+      'The browser drew these five from its cryptographic random source. Browsers commonly ' +
+        'use operating-system entropy. Web Crypto provides random bytes without identifying ' +
+        'which physical sources contributed to this roll.',
     ];
     if (rolls.length > 1) {
       const first = rolls[0]!.faces.join('');

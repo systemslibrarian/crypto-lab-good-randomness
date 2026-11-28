@@ -414,11 +414,9 @@ export function mountPanel3(): void {
                 `The same search, the same ${fmt(outcome.tried)} candidates, the same ` +
                   `${duration(outcome.elapsedMs)} of work — against Source A. Nothing ` +
                   'opened it, because Source A did not come from this small list of starting ' +
-                  'points. Its bytes came from the operating system\u2019s own generator.',
-                'That generator is a program too, and it is just as deterministic as the one ' +
-                  'in Step 1 — the difference is where it starts. Its starting point is kept ' +
-                  'secret and is fed by physical events the machine measured, so there is no ' +
-                  'short list of candidates to count through.',
+                  'points. The browser supplied its key through Web Crypto.',
+                'Web Crypto supplies cryptographically strong random bytes. Browsers commonly use ' +
+                  'operating-system entropy. The API does not report a particular physical source.',
                 'The message is still perfectly readable with the key that made it, which ' +
                   'the page has just checked — so this is the search failing, not the ' +
                   'cipher. And be precise about what that means: THIS attack found nothing. ' +
@@ -435,9 +433,7 @@ export function mountPanel3(): void {
                 : 'SOURCE A’S MESSAGE WILL NOT OPEN',
               detail: [
                 outcome.found
-                  ? `A candidate PIN opened Source A’s message, which should be ` +
-                    'impossible: that key came from the operating system. Something in this ' +
-                    'build is handing out the wrong key.'
+                  ? 'A candidate also opened Source A’s message in this run. An accidental match is possible, although extremely unlikely.'
                   : 'Source A’s message does not open even under the key that sealed it, ' +
                     'so this search proved nothing — there was nothing openable to find. ' +
                     'Something in this build is wrong.',

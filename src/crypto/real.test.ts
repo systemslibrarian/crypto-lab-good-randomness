@@ -1,21 +1,5 @@
-/*
- * The real source, asserted STRUCTURALLY and never statistically.
- *
- * This file is short on purpose and the reason is part of what the lab teaches. A
- * test that asserted the randomness of a random source would be flaky by
- * construction: any threshold a correct generator clears with probability p fails
- * with probability 1-p, and a suite that goes red on a correct build teaches people
- * to re-run it until it passes. So what is asserted is the shape — the right number
- * of bytes, drawn from `crypto.getRandomValues`, a different answer each time — and
- * nothing about how the bytes look.
- *
- * The one near-statistical assertion below ("a different answer each time") is safe
- * because its failure probability is 2^-256 per pair, which is not a threshold but
- * an impossibility.
- */
 import { describe, expect, it, vi } from 'vitest';
 import { KEY_BYTES, realBytes, realKey } from './real';
-import { toHex } from './bytes';
 
 describe('the real source', () => {
   it('is crypto.getRandomValues, and is not reimplemented here', () => {
@@ -38,10 +22,15 @@ describe('the real source', () => {
     expect(realKey().length).toBe(32);
   });
 
-  it('does not repeat itself', () => {
-    // Failure probability 2^-256 per pair. Stated so nobody later reads this as a
-    // statistical test and starts adding more of them.
-    const seen = new Set(Array.from({ length: 8 }, () => toHex(realKey())));
-    expect(seen.size).toBe(8);
+  it('returns repeated provider output unchanged', () => {
+    const repeat = new Uint8Array(KEY_BYTES).fill(37);
+    const provider = vi.spyOn(globalThis.crypto, 'getRandomValues').mockReturnValue(repeat);
+    try {
+      expect(realKey()).toEqual(repeat);
+      expect(realKey()).toEqual(repeat);
+      expect(provider).toHaveBeenCalledTimes(2);
+    } finally {
+      provider.mockRestore();
+    }
   });
 });

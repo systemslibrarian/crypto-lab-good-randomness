@@ -211,8 +211,7 @@ vectors re-derived by an independent implementation on every build**, and **10 m
   where the cipher opened anything fails the second.
 - `src/crypto/real.test.ts` asserts the real source **structurally and never statistically** — 32
   bytes, drawn from `crypto.getRandomValues` (observed with a spy, so a silent fall-back to
-  `Math.random()` fails), a different answer each call. A test that asserted the randomness of a
-  random source would be flaky by construction, and saying so is part of what the lab teaches.
+  `Math.random()` fails). A controlled provider returns the same bytes twice to verify that the wrapper preserves the result. Repeated values are possible from a random source. [Web Cryptography API](https://www.w3.org/TR/webcrypto-1/#Crypto-method-getRandomValues)
 
 **On the pinned vectors, and a transcription that was wrong.** The RFC 8439 cases in
 `src/crypto/vectors.json` were transcribed by hand, and **one of them was wrong** — the tail of
