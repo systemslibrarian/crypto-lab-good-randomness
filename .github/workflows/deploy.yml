@@ -31,7 +31,7 @@ concurrency:
 jobs:
   reviewed-artifact:
     name: Verify the reviewed site and its production files
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'b5fae80d08a7cf26299fe59d043fd74bcfb1a55f'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '7c0f18ed0d2da98b733e2608c70d997ab2988470'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
       - name: Require the reviewed revision and workflow-only changes
         run: |
-          test "$(git rev-parse HEAD^)" = "6c5f55063a4ea6ec50537831e9dd00855d94cfdf"
+          test "$(git rev-parse HEAD^)" = "c268aa584b7957f2cd70f6594508eb66ad415ac4"
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
@@ -78,7 +78,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   build:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != 'b5fae80d08a7cf26299fe59d043fd74bcfb1a55f'
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != '7c0f18ed0d2da98b733e2608c70d997ab2988470'
     runs-on: ubuntu-latest
     # GitHub's default is 360 minutes, which is where a hung run's six silent
     # hours come from. The a11y drive measures ~70 seconds locally across its
