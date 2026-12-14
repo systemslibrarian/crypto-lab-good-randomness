@@ -3,7 +3,8 @@
 A key is only a secret because nobody can guess it. This lab draws one 32-byte key from the
 browser's own CSPRNG (**`crypto.getRandomValues`**) and another from a real **ChaCha20** stream
 started at a four-digit PIN, applies four checks to each sample,
-and then recovers the second key by trying all 10,000 possible PINs.
+and then recovers the second key by trying all 10,000 possible PINs. Its **Challenge** lets
+students write that recovery in Python, run it against fresh games, and measure the result.
 
 **Live demo:** <https://systemslibrarian.github.io/crypto-lab-good-randomness/>
 
@@ -114,6 +115,14 @@ Three more things the lab is explicit about in-page:
     not the defect.
 11. **The pinned cases.** Ten known-answer checks run in your browser on arrival — see Build &
     Verify.
+12. **Challenge — write the recovery in Python.** A fresh uniformly sampled four-digit PIN is
+    hashed into a ChaCha20 key and used with a fresh public nonce. Student code may derive all
+    10,000 distinct candidates in batches of at most 256, then returns exactly four ASCII
+    decimal bytes. The checker requires the exact PIN and independently reproduces all 32
+    observed bytes. A fixed-PIN control has a 1-in-10,000 chance baseline.
+
+The panel includes a dependency-free `python/` practice kit with the same oracle schema,
+fixtures, budget, fresh-state rules, starter, worked solution and command-line runner.
 
 ## When to Use It
 
@@ -189,13 +198,25 @@ npm run dev
 
 No environment variables are required. `npm run build` re-derives the pinned vectors with an independent
 implementation, typechecks, and builds — in that order, so a bad vector cannot reach a bundle;
-`npm test` runs the unit suite; `npm run test:a11y` and `npm run test:claims` run the two browser
-suites against the production build.
+`npm test` runs the 80 TypeScript assertions, the Python kit, and the 14 Challenge-condition
+mutations. `npm run test:a11y` and `npm run test:claims` run the browser suites against the
+production build, including the Python Challenge.
 
 ## Build & Verify
 
-The suite includes unit tests, browser claims tests, accessibility checks, **10 pinned
-vectors re-derived by an independent implementation on every build**, and **10 mutation checks**.
+The suite includes **80 TypeScript assertions**, **5 Python-kit assertions plus live runner
+trials**, browser claims and Challenge tests, accessibility checks, **10 pinned vectors
+re-derived by an independent implementation on every build**, **10 existing exhibit
+mutations**, and **14 Tier-A Challenge-condition mutations**.
+
+**The Challenge gate** (`e2e/challenge.spec.ts`, 9 tests) proves fresh exhaustive recoveries and
+a fixed-PIN control in the real Pyodide Worker. It also covers the shared release and control
+order, lazy self-hosted runtime, legacy anchors, result retirement and no-op preservation,
+fresh run identifiers, duplicate active-run suppression, exceptions, wrong types, external
+timeout and recovery, runtime-load failure, oversized sharing, non-executing imported fragments,
+Further reading visibility and the lab-theme axe scan. Browser JavaScript and the dependency-free
+Python kit independently reproduce `python/fixtures/capture.json`, whose expected ChaCha20 bytes
+were derived with Node/OpenSSL rather than copied from either implementation.
 
 **Correctness, in three independent layers.**
 
@@ -327,6 +348,36 @@ recorded while the assertion that produced it still exists. That enforcement was
 corrupting one record's marker and re-running: the suite failed naming
 `M3-look-random-check-hardwired-to-pass` **while every test passed**, which is the right
 subject for a false record. Restored, the suite is green again.
+
+The Challenge has a separate machine-written `mutation-evidence-challenge.json`. Its 14 mutants
+cover the PIN space and width, output width, batch limit, decimal schema, duplicate and reused
+candidates, candidate accounting and budget, answer validation, exact equality, independent
+all-byte equality, and both conjuncts of the final win decision. Every mutant changed the
+production artifact, failed its named focused assertion, and restored to the exact baseline hash.
+
+## Primary Sources
+
+- **Step 1 — browser randomness.** Daniel Huigens (editor), “Web Cryptography Level 2,” W3C
+  First Public Working Draft, 22 April 2025. [Official specification; no DOI](https://www.w3.org/TR/WebCryptoAPI/)
+  — Defines `getRandomValues`, including its cryptographic-strength and request-size requirements.
+- **Step 2 — outputs that look alike.** Sylvain Ruhault, “SoK: Security Models for Pseudo-Random
+  Number Generators,” *IACR Transactions on Symmetric Cryptology* 2017(1), pp. 506–544.
+  [doi:10.46586/tosc.v2017.i1.506-544](https://doi.org/10.46586/tosc.v2017.i1.506-544) — Separates
+  generator security from its state and setup assumptions.
+- **Step 2 — construction assumptions.** Bo Zhu, Hongbo Ma, Xiaolei Chen, Li Lin and Jingwei
+  Jing, “Analysis and Improvement of the Iterative Random Number Generator Based on Rabbit
+  Stream Cipher,” *IACR Transactions on Symmetric Cryptology* 2017(3), pp. 151–168.
+  [doi:10.46586/tosc.v2017.i3.151-168](https://doi.org/10.46586/tosc.v2017.i3.151-168) — Examines
+  why a stream-cipher-based generator still depends on its complete construction and state.
+- **Step 3 and Challenge — seed recovery.** Charles Bouillaguet, Clément Martinez and Julia
+  Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” *IACR
+  Transactions on Symmetric Cryptology* 2020(3), pp. 175–196.
+  [doi:10.46586/tosc.v2020.i3.175-196](https://doi.org/10.46586/tosc.v2020.i3.175-196) — Supplies
+  the direct analogue for treating observed output as evidence over a finite seed space.
+- **Step 3, Challenge and published-vector self-check.** Y. Nir and A. Langley, “ChaCha20 and
+  Poly1305 for IETF Protocols,” RFC 8439, 2018.
+  [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439) — Defines the ChaCha20 construction
+  and the known-answer vectors used by the lab.
 
 ## Performance
 

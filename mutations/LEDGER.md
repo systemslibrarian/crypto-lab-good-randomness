@@ -7,7 +7,7 @@ The records are also enforced rather than archived: an `afterAll` in `e2e/claims
 fails any full claims run in which a kill recorded here names a test that ran WITHOUT
 asserting its marker, so a kill can only stay recorded while its assertion still exists.
 
-Generated 2026-10-05T12:10:56.901Z.
+Generated 2026-12-14T18:11:13.190Z.
 
 ## A kill is defined by four rules, and the script enforces all four
 
@@ -16,22 +16,22 @@ Generated 2026-10-05T12:10:56.901Z.
 3. the run served the MUTATED code (bundle hash moved, and the red run is not a build or server failure)
 4. a patch that does not compile is DOES NOT BUILD and is never a kill
 
-Unmutated bundle `f819f1fb9f16bec8`; restored bundle `f819f1fb9f16bec8` (matches).
+Unmutated bundle `e2bc76349dac05f5`; restored bundle `e2bc76349dac05f5` (matches).
 
 ## Results
 
 | Mutation | Verdict | Outcome | Bundle moved | Owning test |
 |---|---|---|---|---|
-| `M1-recovery-claims-success-without-decrypting` | `recovered` | **KILLED** | f819f1fb9f16bec8 → 073744d41b1c7dfd | the recovered key is real: rebuilt and the message opened by OpenSSL |
-| `M2-recovery-claims-failure-after-a-real-decryption` | `recovered` | **KILLED** | f819f1fb9f16bec8 → dd1c86a4a86ecf62 | the recovered key is real: rebuilt and the message opened by OpenSSL |
-| `M3-look-random-check-hardwired-to-pass` | `visible-pattern` | **KILLED** | f819f1fb9f16bec8 → 85a3ea32033b370d | the obviously bad generator is caught, and the page counts what it still passed |
-| `M4-seeded-generator-swapped-for-the-csprng` | `recovered` | **KILLED** | f819f1fb9f16bec8 → 24856fa4d92f23ee | the recovered key is real: rebuilt and the message opened by OpenSSL |
-| `M5-negative-claim-text-deleted` | `recovered` | **KILLED** | f819f1fb9f16bec8 → 0eec39ccd2133547 | every check passes, and the key is recovered anyway |
-| `M6-fixture-check-broken` | `recovered` | **KILLED** | f819f1fb9f16bec8 → 27c4071c854f8c8f | every check passes, and the key is recovered anyway |
-| `M7-real-key-panel-searches-the-seeded-ciphertext` | `no-seed` | **KILLED** | f819f1fb9f16bec8 → c7e1e7d06d9ccaae | the same search against the real key finds nothing, and proves it did the work |
-| `M8-source-a-borrows-source-b-result` | `look-random` | **KILLED** | f819f1fb9f16bec8 → 86ae799a360e3506 | Source A is never reported as searched until it has been |
-| `M9-comparison-drawn-before-both-halves-exist` | `no-seed` | **KILLED** | f819f1fb9f16bec8 → 1bb189386c8cd3e6 | the comparison is not drawn before both halves exist |
-| `M10-rejected-guess-discloses-the-wrong-key` | `guess` | **KILLED** | f819f1fb9f16bec8 → 0d58f9c71b42057e | a rejected guess shows the key it really built |
+| `M1-recovery-claims-success-without-decrypting` | `recovered` | **KILLED** | e2bc76349dac05f5 → 5de130de3428e44b | the recovered key is real: rebuilt and the message opened by OpenSSL |
+| `M2-recovery-claims-failure-after-a-real-decryption` | `recovered` | **KILLED** | e2bc76349dac05f5 → f6db3acbe4846c21 | the recovered key is real: rebuilt and the message opened by OpenSSL |
+| `M3-look-random-check-hardwired-to-pass` | `visible-pattern` | **KILLED** | e2bc76349dac05f5 → e5011f1e16a971b9 | the obviously bad generator is caught, and the page counts what it still passed |
+| `M4-seeded-generator-swapped-for-the-csprng` | `recovered` | **KILLED** | e2bc76349dac05f5 → 620f5094b346616b | the recovered key is real: rebuilt and the message opened by OpenSSL |
+| `M5-negative-claim-text-deleted` | `recovered` | **KILLED** | e2bc76349dac05f5 → a0325bbd2cf8039b | every check passes, and the key is recovered anyway |
+| `M6-fixture-check-broken` | `recovered` | **KILLED** | e2bc76349dac05f5 → 61d4e74f07ddc1a9 | every check passes, and the key is recovered anyway |
+| `M7-real-key-panel-searches-the-seeded-ciphertext` | `no-seed` | **KILLED** | e2bc76349dac05f5 → 5d3a3ff6352f0f18 | the same search against the real key finds nothing, and proves it did the work |
+| `M8-source-a-borrows-source-b-result` | `look-random` | **KILLED** | e2bc76349dac05f5 → d63027079fc8c1e6 | Source A is never reported as searched until it has been |
+| `M9-comparison-drawn-before-both-halves-exist` | `no-seed` | **KILLED** | e2bc76349dac05f5 → 7d9dc899372a4e5b | the comparison is not drawn before both halves exist |
+| `M10-rejected-guess-discloses-the-wrong-key` | `guess` | **KILLED** | e2bc76349dac05f5 → dcbd51eba18a913f | a rejected guess shows the key it really built |
 
 ## Each mutation in full
 
@@ -49,16 +49,16 @@ PINNED TO SEED 0001, which is deliberate and is the difference between a determi
 
 **Owning test.** `the recovered key is real: rebuilt and the message opened by OpenSSL` — asserts the `recovered` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 073744d41b1c7dfd.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → 5de130de3428e44b.
 
 ```
 Error: Unsupported state or unable to authenticate data
-88 |   const d = createDecipheriv('aes-256-gcm', key, nonce);
-89 |   d.setAuthTag(tag);
-> 90 |   return Buffer.concat([d.update(body), d.final()]).toString('utf8');
+89 |   const d = createDecipheriv('aes-256-gcm', key, nonce);
+90 |   d.setAuthTag(tag);
+> 91 |   return Buffer.concat([d.update(body), d.final()]).toString('utf8');
 |                                           ^
-91 | }
-92 |
+92 | }
+93 |
 ```
 
 ### `M2-recovery-claims-failure-after-a-real-decryption`
@@ -75,14 +75,14 @@ The page's own did-not-find branch exists for a build that is broken, and it say
 
 **Owning test.** `the recovered key is real: rebuilt and the message opened by OpenSSL` — asserts the `recovered` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → dd1c86a4a86ecf62.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → f6db3acbe4846c21.
 
 ```
 Error: the recovery must name the PIN it found
 expect(received).toBeTruthy()
 Received: undefined
-147 |   const text = await page.locator('[data-verdict="recovered"]').innerText();
-148 |   const found = text.match(/The PIN was (\d{4})/)?.[1];
+148 |   const text = await page.locator('[data-verdict="recovered"]').innerText();
+149 |   const found = text.match(/The PIN was (\d{4})/)?.[1];
 ```
 
 ### `M3-look-random-check-hardwired-to-pass`
@@ -99,7 +99,7 @@ The row still prints its real measurement, which is what makes this a good mutat
 
 **Owning test.** `the obviously bad generator is caught, and the page counts what it still passed` — asserts the `visible-pattern` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 85a3ea32033b370d.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → e5011f1e16a971b9.
 
 ```
 Error: expect(locator).toHaveClass(expected) failed
@@ -126,14 +126,14 @@ The patch keeps `keystream` and `ZERO_NONCE` used, through a `void`, because `no
 
 **Owning test.** `the recovered key is real: rebuilt and the message opened by OpenSSL` — asserts the `recovered` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 24856fa4d92f23ee.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → 620f5094b346616b.
 
 ```
 Error: the recovery must name the PIN it found
 expect(received).toBeTruthy()
 Received: undefined
-147 |   const text = await page.locator('[data-verdict="recovered"]').innerText();
-148 |   const found = text.match(/The PIN was (\d{4})/)?.[1];
+148 |   const text = await page.locator('[data-verdict="recovered"]').innerText();
+149 |   const found = text.match(/The PIN was (\d{4})/)?.[1];
 ```
 
 ### `M5-negative-claim-text-deleted`
@@ -148,7 +148,7 @@ Received: undefined
 
 **Owning test.** `every check passes, and the key is recovered anyway` — asserts the `recovered` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 0eec39ccd2133547.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → a0325bbd2cf8039b.
 
 ```
 Error: expect(locator).toContainText(expected) failed
@@ -173,7 +173,7 @@ The bound is moved to 33 rather than narrowed, and that is the deterministic cho
 
 **Owning test.** `every check passes, and the key is recovered anyway` — asserts the `recovered` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 27c4071c854f8c8f.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → 61d4e74f07ddc1a9.
 
 ```
 Error: expect(locator).toHaveCount(expected) failed
@@ -200,7 +200,7 @@ The page catches it honestly rather than rendering it as a result. Its real-key 
 
 **Owning test.** `the same search against the real key finds nothing, and proves it did the work` — asserts the `no-seed` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → c7e1e7d06d9ccaae.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → 5d3a3ff6352f0f18.
 
 ```
 Error: expect(locator).toHaveAttribute(expected) failed
@@ -227,7 +227,7 @@ Nothing else breaks under it. The recovery still works, the tone is still right,
 
 **Owning test.** `Source A is never reported as searched until it has been` — asserts the `look-random` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 86ae799a360e3506.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → d63027079fc8c1e6.
 
 ```
 Error: expect(locator).toHaveText(expected) failed
@@ -254,7 +254,7 @@ The second patch is what keeps it compiling: with the guard widened, TypeScript 
 
 **Owning test.** `the comparison is not drawn before both halves exist` — asserts the `no-seed` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 1bb189386c8cd3e6.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → 7d9dc899372a4e5b.
 
 ```
 Error: expect(locator).toHaveCount(expected) failed
@@ -281,14 +281,14 @@ PINNED TO SEED 0001, outside the four candidates, for the same reason M1 is: der
 
 **Owning test.** `a rejected guess shows the key it really built` — asserts the `guess` verdict marker.
 
-**Outcome: KILLED.** Baseline passed: true. Bundle f819f1fb9f16bec8 → 0d58f9c71b42057e.
+**Outcome: KILLED.** Baseline passed: true. Bundle e2bc76349dac05f5 → dcbd51eba18a913f.
 
 ```
 Error: expect(received).toBe(expected) // Object.is equality
 Expected: "f85627cc699a1c8e74aea2a54a54b08ee223d4ce283c9c7717032276569c99fe"
 Received: "283b7d110722a9faeac0b05c93866c91dd3dc9ac48eb1778cf1a9bf1258a7ae4"
-1007 |     // recomputed here with OpenSSL rather than with this lab's own modules.
-1008 |     const cipherKey = createHash('sha256').update(missed as string, 'utf8').digest();
-> 1009 |     expect(opensslKeystream(cipherKey, 0, Buffer.alloc(12), 32).toString('hex')).toBe(built);
+1009 |     // recomputed here with OpenSSL rather than with this lab's own modules.
+1010 |     const cipherKey = createHash('sha256').update(missed as string, 'utf8').digest();
+> 1011 |     expect(opensslKeystream(cipherKey, 0, Buffer.alloc(12), 32).toString('hex')).toBe(built);
 ```
 

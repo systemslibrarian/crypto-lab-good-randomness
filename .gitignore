@@ -4,6 +4,8 @@ dist
 *.local
 playwright-report
 test-results
+__pycache__/
+*.pyc
 chat.md
 # The build standard, kept on disk and out of the repo: a committed snapshot of
 # the catalog's audits/_MASTER-TEMPLATE.md ages silently into a second, wrong

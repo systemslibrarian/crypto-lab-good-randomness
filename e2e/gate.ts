@@ -354,8 +354,11 @@ export async function boot(page: Page, theme: 'dark'): Promise<void> {
   // only thing this lab computes without being asked. Asserted as a total rather
   // than per-marker so a panel that started auto-running on mount — the easy way to
   // lose the "press the button" moment Step 2 is built around — fails here.
-  await expect(page.locator('[data-verdict]')).toHaveCount(1);
-  await expect(page.locator('[data-verdict="pinned"]')).toHaveCount(1);
+  // The shared Challenge has its own idle status regions outside <main>.
+  // This arrival assertion is specifically about the guided exhibits, so keep
+  // its census scoped to the main route it has always audited.
+  await expect(page.locator('main [data-verdict]')).toHaveCount(1);
+  await expect(page.locator('main [data-verdict="pinned"]')).toHaveCount(1);
   // And no key exists yet, which is the specific thing that must not have happened.
   await expect(page.locator('.key-col')).toHaveCount(0);
 
@@ -406,9 +409,10 @@ export async function boot(page: Page, theme: 'dark'): Promise<void> {
   await expect(page.locator('[data-candidate-count]').first()).toHaveText(/^\d$/);
 
   // ── Disclosures ship shut ───────────────────────────────────────────────
-  await expect(page.locator('details[open]')).toHaveCount(0);
+  const guidedDetails = page.locator('#app > .intro details, main details');
+  await expect(page.locator('#app > .intro details[open], main details[open]')).toHaveCount(0);
   // The on-ramp, three predictions, and the pinned case list.
-  await expect(page.locator('details')).toHaveCount(5);
+  await expect(guidedDetails).toHaveCount(5);
 
   // ── The pinned run finished, synchronously, at mount ────────────────────
   await expect(page.locator('#pinned-out [data-verdict="pinned"]')).toBeVisible();

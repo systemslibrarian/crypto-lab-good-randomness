@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "pin": "0427",
+  "nonce_hex": "000102030405060708090a0b",
+  "sha256_key_hex": "e4782cfc2b471cd4e24686f692188416d8a313cccb62679dc08c348447c2507b",
+  "observed_key_hex": "c0083e30a1c50c8be081e3bc19a65c089ac39e9c27acc0b8573783186dff84a9"
+}

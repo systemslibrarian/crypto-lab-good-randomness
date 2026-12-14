@@ -26,6 +26,8 @@ import { mountPanel3 } from './ui/panel3';
 import { mountPinned } from './ui/pinnedPanel';
 import { mountQuestions } from './ui/quiz';
 import { settled } from './ui/settle';
+import { mountGoodRandomnessChallenge } from './student-challenge.js';
+import { readingSectionMarkup } from './reading.js';
 
 /**
  * Report an environment that cannot run this lab, instead of leaving controls to fail
@@ -70,6 +72,20 @@ function boot(): void {
   }
 
   mountQuestions();
+
+  const challenge = document.getElementById('challenge');
+  const reading = document.getElementById('lecture-reading');
+  if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
+  mountGoodRandomnessChallenge(challenge);
+  reading.innerHTML = readingSectionMarkup();
+
+  const normalizeChallengeHash = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  normalizeChallengeHash();
+  window.addEventListener('hashchange', normalizeChallengeHash);
 
   if (webCryptoMissing()) {
     reportUnavailable();
