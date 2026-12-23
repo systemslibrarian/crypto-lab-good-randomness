@@ -230,8 +230,9 @@ export async function assertSingleBanner(page: Page): Promise<void> {
  * is exactly the declaration that makes Safari and VoiceOver DROP a list's implicit
  * role: `ul.dice` (the five faces), `ul.check-rows` (the four checks, twice over in
  * Step 2), `ul.check-opts` (every question's answers), `ol.case-list` (the pinned
- * cases) and `ul.footer-links`. All compensate the documented way — an explicit
- * `role="list"` on the container and `role="listitem"` on every child — so here an
+ * cases), the exhibit strip's `ol`, and the generated Further reading and Related
+ * demos lists. All compensate the documented way — an explicit `role="list"` on the
+ * container, and on the lab's own lists `role="listitem"` on every child — so here an
  * explicit role on a list is the fix rather than the defect, which is the opposite of
  * how an explicit ARIA role usually reads.
  *
@@ -779,8 +780,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   // The landmark four are still wanted because they are best-practice rather than
   // WCAG-tagged, so `withTags` alone does not reach them — and this page has exactly
   // the shape they catch: a sticky `<header role="banner">` above a `<div id="app">`
-  // holding an `<aside class="cl-hero-why">`, one `<nav>` (the shared bar's
-  // actions), one `<main>` of five `<section>`s, and a `<footer>`. The hero aside is
+  // holding an `<aside class="cl-hero-why">`, three named `<nav>`s (the shared bar's
+  // actions, the exhibit strip and Related demos), one `<main>` of five `<section>`s,
+  // and a `<footer>`. The hero aside is
   // a top-level complementary landmark inside `#app` and not inside the `<main>`,
   // which is the arrangement `landmark-complementary-is-top-level` exists to judge.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
