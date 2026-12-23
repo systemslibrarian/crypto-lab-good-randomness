@@ -1,0 +1,120 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1137/0213053",
+      "title": "How to Generate Cryptographically Strong Sequences of Pseudorandom Bits",
+      "authors": [
+        "Manuel Blum",
+        "Silvio Micali"
+      ],
+      "year": 1984,
+      "venue": "SIAM Journal on Computing",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "pages": "850-864",
+      "catalogId": "CL31212",
+      "catalogNote": "Title, year 1984 and first author Manuel Blum match Master Catalog row CL31212 (the row spells \"Pseudo-Random\"; OpenAlex spells \"Pseudorandom\").",
+      "citation": "Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0213053",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.46586/tosc.v2017.i1.506-544",
+      "title": "SoK: Security Models for Pseudo-Random Number Generators",
+      "authors": [
+        "Sylvain Ruhault"
+      ],
+      "year": 2017,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "publisher": "Ruhr University Bochum",
+      "pages": "506-544",
+      "catalogId": "CL002",
+      "catalogNote": "Title, year 2017 and first author Sylvain Ruhault match Master Catalog row CL002.",
+      "citation": "Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2017.i1.506-544",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-69710-1_12",
+      "title": "Cryptanalytic Attacks on Pseudorandom Number Generators",
+      "authors": [
+        "John M. Kelsey",
+        "Bruce Schneier",
+        "David A. Wagner",
+        "Chris Hall"
+      ],
+      "year": 1998,
+      "venue": "Lecture notes in computer science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "168-188",
+      "catalogId": "CL13335",
+      "catalogNote": "Title, year 1998 and first author John Kelsey match Master Catalog row CL13335.",
+      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"pseudorandom number generators\", \"cryptanalysis\", \"cryptographic key generation\", \"initialization vector\", \"nonces\". The note keeps to the title, those keywords and what this page itself does.",
+      "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69710-1_12",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.46586/tosc.v2020.i3.175-196",
+      "title": "Practical seed-recovery for the PCG Pseudo-Random Number Generator",
+      "authors": [
+        "Charles Bouillaguet",
+        "Florette Martinez",
+        "Julia Sauvage"
+      ],
+      "year": 2020,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "publisher": "Ruhr University Bochum",
+      "pages": "175-196",
+      "catalogId": "CL003",
+      "catalogNote": "Title, year 2020 and first author Charles Bouillaguet match Master Catalog row CL003. The second author is Florette Martinez, as in OpenAlex and the catalog row; the earlier citation named her \"Clément Martinez\" and is corrected.",
+      "citation": "Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2020.i3.175-196",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.17487/RFC8439",
+      "title": "ChaCha20 and Poly1305 for IETF Protocols",
+      "authors": [
+        "Y. Nir",
+        "A. Langley"
+      ],
+      "year": 2018,
+      "catalogId": "CL18605",
+      "catalogNote": "Title, year 2018 and first author Y. Nir match Master Catalog row CL18605.",
+      "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC8439",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/1644893.1644896",
+      "title": "When private keys are public: results from the 2008 Debian OpenSSL vulnerability",
+      "authors": [
+        "Scott Yilek",
+        "Eric K. Rescorla",
+        "Hovav Shacham",
+        "Brandon Enright",
+        "Stefan Savage"
+      ],
+      "year": 2009,
+      "venue": "ACM Internet Measurement Conference (IMC)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "15-27",
+      "catalogId": "CL21380",
+      "catalogNote": "Title, year 2009 and first author Scott Yilek match Master Catalog row CL21380.",
+      "citation": "Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1644893.1644896",
+      "checkedUtc": "2026-12-23"
+    }
+  ],
+  "removed": [
+    {
+      "doi": "10.46586/tosc.v2017.i3.151-168",
+      "listedAs": "Bo Zhu, Hongbo Ma, Xiaolei Chen, Li Lin and Jingwei Jing, “Analysis and Improvement of the Iterative Random Number Generator Based on Rabbit Stream Cipher,” IACR Transactions on Symmetric Cryptology 2017(3), pp. 151–168",
+      "reason": "OpenAlex and Master Catalog row CL001 give this DOI to a different paper: Shuangyi Zhu, Yuan Ma, Tianyu Chen, Jingqiang Lin and Jiwu Jing, “Analysis and Improvement of Entropy Estimators in NIST SP 800-90B for Non-IID Entropy Sources.” The listed title and authors do not belong to it, and the real paper is about estimating the entropy of physical noise sources, the measurement layer this page leaves to Noise to Numbers, so the entry was removed rather than re-pointed.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2017.i3.151-168",
+      "checkedUtc": "2026-12-23"
+    }
+  ]
+}

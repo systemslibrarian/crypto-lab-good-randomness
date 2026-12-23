@@ -44,10 +44,10 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
       '🎯 Challenge — write your own attack in Python and measure it →',
     );
     await expect(page.locator('main #challenge')).toHaveCount(0);
-    await expect(page.locator('#lecture-reading')).toBeVisible();
-    await expect(page.locator('main #lecture-reading')).toHaveCount(0);
-    await expect(page.locator('#lecture-reading h2')).toHaveText('Further reading');
-    await expect(page.locator('#lecture-reading li')).toHaveCount(5);
+    await expect(page.locator('#further-reading')).toBeVisible();
+    await expect(page.locator('main #further-reading')).toHaveCount(0);
+    await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
+    await expect(page.locator('#further-reading li')).toHaveCount(7);
     await page.locator('.challenge-callout a').click();
     await expect(page.locator('#challenge h2').first()).toHaveText('Challenge');
     await expect(page.locator('.challenge-kind')).toHaveText('Recover');
@@ -149,7 +149,7 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
     await page.goto('./#challenge');
     const results = await new AxeBuilder({ page })
       .include('#challenge')
-      .include('#lecture-reading')
+      .include('#further-reading')
       .analyze();
     expect(results.violations).toEqual([]);
   });

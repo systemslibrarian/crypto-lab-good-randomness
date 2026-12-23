@@ -1,0 +1,22 @@
+[
+  {
+    "id": "entropy-collapse",
+    "title": "Entropy Collapse"
+  },
+  {
+    "id": "corrupted-oracle",
+    "title": "Corrupted Oracle"
+  },
+  {
+    "id": "drbg-arena",
+    "title": "DRBG Arena"
+  },
+  {
+    "id": "noise-to-numbers",
+    "title": "Noise to Numbers"
+  },
+  {
+    "id": "locks-and-keys",
+    "title": "Locks and Keys"
+  }
+]

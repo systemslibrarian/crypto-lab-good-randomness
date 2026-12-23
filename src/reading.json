@@ -1,0 +1,61 @@
+[
+  {
+    "label": "Step 1 — browser randomness",
+    "citation": "Daniel Huigens (editor), “Web Cryptography Level 2,” W3C First Public Working Draft, 22 April 2025.",
+    "doi": null,
+    "officialSource": "https://www.w3.org/TR/WebCryptoAPI/",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "A W3C specification: W3C technical reports carry no DOI, so the official W3C address is linked.",
+    "catalogId": "CL18994",
+    "checkedUtc": "2026-12-14",
+    "note": "Step 1 — browser randomness: The specification defines getRandomValues as the browser API used by this exhibit and states its request-size and cryptographic-strength requirements without promising an entropy floor."
+  },
+  {
+    "label": "Step 2 — outputs that look alike",
+    "citation": "Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864.",
+    "doi": "10.1137/0213053",
+    "catalogId": "CL31212",
+    "checkedUtc": "2026-12-23",
+    "note": "Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through."
+  },
+  {
+    "label": "Step 2 — outputs that look alike",
+    "citation": "Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544.",
+    "doi": "10.46586/tosc.v2017.i1.506-544",
+    "catalogId": "CL002",
+    "checkedUtc": "2026-12-14",
+    "note": "Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends."
+  },
+  {
+    "label": "Step 3 — seed recovery",
+    "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188.",
+    "doi": "10.1007/3-540-69710-1_12",
+    "catalogId": "CL13335",
+    "checkedUtc": "2026-12-23",
+    "note": "Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken."
+  },
+  {
+    "label": "Step 3 — seed recovery, Challenge",
+    "citation": "Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196.",
+    "doi": "10.46586/tosc.v2020.i3.175-196",
+    "catalogId": "CL003",
+    "checkedUtc": "2026-12-23",
+    "note": "Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength."
+  },
+  {
+    "label": "Step 3 — seed recovery, Challenge, Published-vector self-check",
+    "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018.",
+    "doi": "10.17487/RFC8439",
+    "catalogId": "CL18605",
+    "checkedUtc": "2026-12-14",
+    "note": "Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC."
+  },
+  {
+    "label": "Recap — where this has really happened",
+    "citation": "Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27.",
+    "doi": "10.1145/1644893.1644896",
+    "catalogId": "CL21380",
+    "checkedUtc": "2026-12-23",
+    "note": "Recap — where this has really happened: A flaw in Debian's OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later."
+  }
+]

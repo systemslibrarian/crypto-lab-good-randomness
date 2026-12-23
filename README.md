@@ -355,29 +355,26 @@ candidates, candidate accounting and budget, answer validation, exact equality, 
 all-byte equality, and both conjuncts of the final win decision. Every mutant changed the
 production artifact, failed its named focused assertion, and restored to the exact baseline hash.
 
-## Primary Sources
+## Further Reading
 
-- **Step 1 — browser randomness.** Daniel Huigens (editor), “Web Cryptography Level 2,” W3C
-  First Public Working Draft, 22 April 2025. [Official specification; no DOI](https://www.w3.org/TR/WebCryptoAPI/)
-  — Defines `getRandomValues`, including its cryptographic-strength and request-size requirements.
-- **Step 2 — outputs that look alike.** Sylvain Ruhault, “SoK: Security Models for Pseudo-Random
-  Number Generators,” *IACR Transactions on Symmetric Cryptology* 2017(1), pp. 506–544.
-  [doi:10.46586/tosc.v2017.i1.506-544](https://doi.org/10.46586/tosc.v2017.i1.506-544) — Separates
-  generator security from its state and setup assumptions.
-- **Step 2 — construction assumptions.** Bo Zhu, Hongbo Ma, Xiaolei Chen, Li Lin and Jingwei
-  Jing, “Analysis and Improvement of the Iterative Random Number Generator Based on Rabbit
-  Stream Cipher,” *IACR Transactions on Symmetric Cryptology* 2017(3), pp. 151–168.
-  [doi:10.46586/tosc.v2017.i3.151-168](https://doi.org/10.46586/tosc.v2017.i3.151-168) — Examines
-  why a stream-cipher-based generator still depends on its complete construction and state.
-- **Step 3 and Challenge — seed recovery.** Charles Bouillaguet, Clément Martinez and Julia
-  Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” *IACR
-  Transactions on Symmetric Cryptology* 2020(3), pp. 175–196.
-  [doi:10.46586/tosc.v2020.i3.175-196](https://doi.org/10.46586/tosc.v2020.i3.175-196) — Supplies
-  the direct analogue for treating observed output as evidence over a finite seed space.
-- **Step 3, Challenge and published-vector self-check.** Y. Nir and A. Langley, “ChaCha20 and
-  Poly1305 for IETF Protocols,” RFC 8439, 2018.
-  [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439) — Defines the ChaCha20 construction
-  and the known-answer vectors used by the lab.
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Step 1 — browser randomness.** Daniel Huigens (editor), “Web Cryptography Level 2,” W3C First Public Working Draft, 22 April 2025. [Official source (no DOI)](https://www.w3.org/TR/WebCryptoAPI/). Step 1 — browser randomness: The specification defines getRandomValues as the browser API used by this exhibit and states its request-size and cryptographic-strength requirements without promising an entropy floor.
+- **Step 2 — outputs that look alike.** Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864. [doi:10.1137/0213053](https://doi.org/10.1137/0213053). Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through.
+- **Step 2 — outputs that look alike.** Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544. [doi:10.46586/tosc.v2017.i1.506-544](https://doi.org/10.46586/tosc.v2017.i1.506-544). Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends.
+- **Step 3 — seed recovery.** John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188. [doi:10.1007/3-540-69710-1_12](https://doi.org/10.1007/3-540-69710-1_12). Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken.
+- **Step 3 — seed recovery, Challenge.** Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. [doi:10.46586/tosc.v2020.i3.175-196](https://doi.org/10.46586/tosc.v2020.i3.175-196). Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.
+- **Step 3 — seed recovery, Challenge, Published-vector self-check.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.
+- **Recap — where this has really happened.** Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27. [doi:10.1145/1644893.1644896](https://doi.org/10.1145/1644893.1644896). Recap — where this has really happened: A flaw in Debian's OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `npm run reading:check` (run by `npm run build`) fails when
+either copy differs from the data. `docs/doi-verification.json` holds one bibliographic
+record per DOI.
 
 ## Performance
 
@@ -404,16 +401,15 @@ Also owed to the catalog, and not done from here: the card itself, the
 
 ## Related Demos
 
-- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) — the same
-  failure on real machines: restore one DRBG state onto two and watch both emit identical secrets.
-- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — a
-  generator sabotaged on purpose, beside two honest ones.
-- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) — how the approved
-  generators are actually built, seed through reseed.
-- [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) — where the
-  first unguessable bits come from, and how a physical source is assessed.
-- [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/) — what the keys
-  are then used for.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
+- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/)
+- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)
+- [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/)
+- [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 

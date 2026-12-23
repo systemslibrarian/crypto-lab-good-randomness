@@ -481,12 +481,37 @@
 
       <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 
-      <section
-        id="lecture-reading"
-        class="reading-section"
-        aria-labelledby="lecture-reading-title"
-      ></section>
+      <!-- BEGIN GENERATED FURTHER READING -->
 
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Step 1 — browser randomness.</strong> Daniel Huigens (editor), “Web Cryptography Level 2,” W3C First Public Working Draft, 22 April 2025. <a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Step 1 — browser randomness: The specification defines getRandomValues as the browser API used by this exhibit and states its request-size and cryptographic-strength requirements without promising an entropy floor.</li>
+      <li><strong>Step 2 — outputs that look alike.</strong> Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864. <a href="https://doi.org/10.1137/0213053" target="_blank" rel="noopener noreferrer">doi:10.1137/0213053</a>. Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through.</li>
+      <li><strong>Step 2 — outputs that look alike.</strong> Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544. <a href="https://doi.org/10.46586/tosc.v2017.i1.506-544" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2017.i1.506-544</a>. Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends.</li>
+      <li><strong>Step 3 — seed recovery.</strong> John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188. <a href="https://doi.org/10.1007/3-540-69710-1_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69710-1_12</a>. Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken.</li>
+      <li><strong>Step 3 — seed recovery, Challenge.</strong> Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. <a href="https://doi.org/10.46586/tosc.v2020.i3.175-196" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2020.i3.175-196</a>. Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.</li>
+      <li><strong>Step 3 — seed recovery, Challenge, Published-vector self-check.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.</li>
+      <li><strong>Recap — where this has really happened.</strong> Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27. <a href="https://doi.org/10.1145/1644893.1644896" target="_blank" rel="noopener noreferrer">doi:10.1145/1644893.1644896</a>. Recap — where this has really happened: A flaw in Debian&#39;s OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/">Entropy Collapse</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">Corrupted Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">DRBG Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/">Noise to Numbers</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/">Locks and Keys</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
       <footer class="scripture-footer">
         <p class="footer-next">Where to go next:</p>
         <ul class="footer-links" role="list">
