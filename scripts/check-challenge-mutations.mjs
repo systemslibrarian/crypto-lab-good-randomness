@@ -25,6 +25,11 @@ const contractOwner = 'pins the 10,000-candidate budget and exact four-byte deci
 const recoveryOwner = 'accepts exhaustive recovery and rejects a fixed control';
 const schemaOwner = 'enforces strict batched calls, uniqueness and budget';
 const evidenceOwner = 'requires exact PIN equality and an independent 32-byte rederivation';
+const infoOwner = 'info() discloses only the public values, once per game';
+const callLimitOwner = 'allows at most 1,000 derive calls in one game';
+const freshOwner = 'draws a fresh uniform PIN and a fresh nonce for every game';
+const explainOwner = 'explains each result in plain words';
+const refusalsOwner = 'refuses every misuse in the shared fixture with the same words as the kit';
 
 const mutations = [
   ['candidate space reduced', 'export const PIN_SPACE = 10_000;', 'export const PIN_SPACE = 9_999;', contractOwner],
@@ -33,20 +38,20 @@ const mutations = [
   ['observed output shortened', 'export const OUTPUT_BYTES = 32;', 'export const OUTPUT_BYTES = 31;', contractOwner],
   [
     'non-decimal four-byte PIN accepted',
-    "if (!/^\\d{4}$/.test(pin)) {",
-    "if (!/^\\d{4}$/.test(pin) && pin.length !== PIN_BYTES) {",
+    "if (!/^\\d{4}$/.test(pin)) throw",
+    "if (!/^\\d{4}$/.test(pin) && pin.length !== PIN_BYTES) throw",
     schemaOwner,
   ],
   [
     'duplicate candidate condition inverted',
-    'if (new Set(pins).size !== pins.length) {',
-    'if (new Set(pins).size === pins.length) {',
+    'if (new Set(pins).size !== pins.length) throw',
+    'if (new Set(pins).size === pins.length) throw',
     recoveryOwner,
   ],
   [
     'candidate reuse accepted across calls',
-    'if (seen.has(pin)) throw new Error(`PIN candidate ${pin} was already submitted in this game.`);',
-    'if (false && seen.has(pin)) throw new Error(`PIN candidate ${pin} was already submitted in this game.`);',
+    'if (seen.has(pin)) throw new Error(MESSAGES.sentBefore(pin));',
+    'if (false && seen.has(pin)) throw new Error(MESSAGES.sentBefore(pin));',
     schemaOwner,
   ],
   [
@@ -63,8 +68,8 @@ const mutations = [
   ],
   [
     'answer decimal validation removed',
-    "pinText(answer, 'recover(oracle) result');",
-    "String.fromCharCode(...answer);",
+    "return new TextEncoder().encode(pinText(raw, 'recover(oracle) result'));",
+    "return readBytes(raw, 'recover(oracle) result', { exact: PIN_BYTES });",
     contractOwner,
   ],
   [
@@ -91,6 +96,43 @@ const mutations = [
     'won: outputMatches',
     evidenceOwner,
   ],
+  ['call limit raised', 'export const CALL_LIMIT = 1_000;', 'export const CALL_LIMIT = 1_001;', contractOwner],
+  [
+    'call limit not enforced',
+    'if (deriveCalls > CALL_LIMIT) throw',
+    'if (false && deriveCalls > CALL_LIMIT) throw',
+    callLimitOwner,
+  ],
+  [
+    'batch of 257 accepted',
+    'argument.length > BATCH_LIMIT) {',
+    'argument.length > BATCH_LIMIT + 1) {',
+    schemaOwner,
+  ],
+  ['empty batch accepted', 'if (argument.length < 1 || argument', 'if (argument.length < 0 || argument', refusalsOwner],
+  ['info allowed twice', 'if (infoCalls > 1) throw', 'if (infoCalls > 2) throw', infoOwner],
+  ['shared public limit speaks first', 'publicLimit: 2,', 'publicLimit: 1,', infoOwner],
+  [
+    'info argument accepted',
+    'if (!noArgument(argument)) throw',
+    'if (false && !noArgument(argument)) throw',
+    schemaOwner,
+  ],
+  ['info discloses a wrong nonce', 'nonce: nonce.slice(),\n    observed_key', 'nonce: new Uint8Array(NONCE_BYTES),\n    observed_key', infoOwner],
+  ['info discloses a wrong observation', 'observed_key: observed.slice(),\n    pin_digits', 'observed_key: new Uint8Array(OUTPUT_BYTES),\n    pin_digits', infoOwner],
+  ['info call limit misreported', 'call_limit: CALL_LIMIT,\n  };', 'call_limit: BATCH_LIMIT,\n  };', infoOwner],
+  ['fixed secret PIN', 'options.pin ?? samplePin()', "options.pin ?? (samplePin() && '0427')", freshOwner],
+  ['fixed nonce', 'options.nonce?.slice() ?? realBytes(NONCE_BYTES)', 'options.nonce?.slice() ?? new Uint8Array(NONCE_BYTES)', freshOwner],
+  ['biased PIN sampling', 'if (value < 60_000) return', 'if (value < 65_536) return', freshOwner],
+  ['wrong PIN explained as a mismatch', 'if (!result.exact) {', 'if (result.exact) {', explainOwner],
+  ['PIN count dropped from a wrong PIN', 'secret PIN of this game. ${sent}`', 'secret PIN of this game.`', explainOwner],
+  [
+    'Python type message replaced by the shared one',
+    'if (!(value instanceof Uint8Array) && !Array.isArray(value)) {',
+    'if (false) {',
+    refusalsOwner,
+  ],
+  ['repeat message names the wrong PIN', 'throw new Error(MESSAGES.sentBefore(pin));', "throw new Error(MESSAGES.sentBefore('0000'));", refusalsOwner],
 ];
 
 function run(command, args) {

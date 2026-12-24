@@ -82,6 +82,38 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
 
     expect(await runBatch(page, FIXED, 10)).toBeLessThanOrEqual(1);
     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
+    // A wrong PIN is explained as a wrong PIN, not as a format problem.
+    await expect(page.locator('#student-trial')).toContainText(
+      /Wrong PIN|PIN recovered/,
+    );
+    if ((await page.locator('#student-trial').innerText()).includes('Wrong PIN')) {
+      await expect(page.locator('#student-trial')).toContainText(
+        'The four digits you returned are not the secret PIN of this game. Your program sent 0 PINs to oracle.derive.',
+      );
+    }
+  });
+
+  test('tells the student this game\'s own rules and refuses misuse in its own words', async ({ page }) => {
+    await page.goto('./#challenge');
+    const reference = page.locator('#student-python-reference');
+    await expect(reference).toContainText('Write def recover(oracle) -> bytes: at the top level of your program.');
+    await expect(reference).toContainText('oracle.derive([b"0000", b"0001"]) with up to 256 PINs in one list');
+    await expect(reference).not.toContainText('oracle.encrypt');
+    await expect(reference).not.toContainText('return m, t');
+    await expect(page.locator('#challenge')).toContainText('at most 1,000 times');
+
+    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.info()\n    oracle.info()\n    return b"0000"\n');
+    await expect(page.locator('#student-state')).toContainText('Call oracle.info() only once in each game.');
+
+    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.derive([b"%04d" % n for n in range(300)])\n    return b"0000"\n');
+    await expect(page.locator('#student-state')).toContainText(
+      'oracle.derive(pins) needs a list of 1 to 256 PINs, but your list has 300.',
+    );
+
+    // As in the kit, a list of numbers is bytes, and caught refusals still end the game.
+    expect(await runBatch(page, SOLUTION.replace('return pin', 'return list(pin)'), 10)).toBe(10);
+    await runForError(page, 'def recover(oracle) -> bytes:\n    try:\n        oracle.derive([b"0001", b"0001"])\n    except Exception:\n        pass\n    return b"0000"\n');
+    await expect(page.locator('#student-state')).toContainText('got the same PIN twice in one list');
   });
 
   test('preserves a fresh result on no-op events, retires edits and reruns freshly', async ({ page }) => {
@@ -111,7 +143,9 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
     await expect(page.locator('#student-state')).toContainText('student marker');
 
     await runForError(page, 'def recover(oracle) -> bytes:\n    return "not bytes"\n');
-    await expect(page.locator('#student-state')).toContainText('must be a byte array');
+    await expect(page.locator('#student-state')).toContainText(
+      'recover(oracle) result must be bytes, such as b"0042", but it is text (a str).',
+    );
 
     await runForError(page, 'def recover(oracle) -> bytes:\n    while True:\n        pass\n');
     await expect(page.locator('#student-state')).toContainText(/time limit|timed out/i);

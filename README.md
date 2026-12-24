@@ -115,14 +115,22 @@ Three more things the lab is explicit about in-page:
     not the defect.
 11. **The pinned cases.** Ten known-answer checks run in your browser on arrival — see Build &
     Verify.
-12. **Challenge — write the recovery in Python.** A fresh uniformly sampled four-digit PIN is
-    hashed into a ChaCha20 key and used with a fresh public nonce. Student code may derive all
-    10,000 distinct candidates in batches of at most 256, then returns exactly four ASCII
-    decimal bytes. The checker requires the exact PIN and independently reproduces all 32
-    observed bytes. A fixed-PIN control has a 1-in-10,000 chance baseline.
+12. **Challenge — write the recovery in Python.** Each game draws a new secret four-digit PIN
+    and a new public 12-byte nonce. As in Source B, SHA-256 of the PIN is the ChaCha20 key.
+    The student's `def recover(oracle) -> bytes:` gets `oracle.info()` once (the nonce, the
+    first 32 output bytes and the limits) and `oracle.derive(pins)`, which returns the 32
+    output bytes for up to 256 PINs per call, at most 1,000 calls, each PIN once (so at most
+    all 10,000). It returns the PIN as four ASCII digit bytes, such as `b"0042"`. A game is won
+    when the returned PIN is the secret one and gives the same 32 bytes. Predicted results:
+    the worked search wins every game; a program that always returns `b"0000"` (the
+    control) wins with probability 1/10,000, and the starter, which tries one PIN, the same.
+    `oracle.derive` is a convenience, not a barrier: SHA-256 and ChaCha20 are public, so a
+    program may compute the outputs itself. It still searches the same 10,000 PINs, and that
+    small number is the weakness the Challenge is about.
 
-The panel includes a dependency-free `python/` practice kit with the same oracle schema,
-fixtures, budget, fresh-state rules, starter, worked solution and command-line runner.
+The panel offers a `python/` kit with no dependencies: the same game (`oracle.py`, with the
+page's rules, limits and messages), a runner that plays it in a separate Python process as the
+page does, the starter, the worked solution, two fixtures and its tests.
 
 ## When to Use It
 
@@ -198,25 +206,28 @@ npm run dev
 
 No environment variables are required. `npm run build` re-derives the pinned vectors with an independent
 implementation, typechecks, and builds — in that order, so a bad vector cannot reach a bundle;
-`npm test` runs the 80 TypeScript assertions, the Python kit, and the 14 Challenge-condition
+`npm test` runs the 86 TypeScript assertions, the Python kit, and the 31 Challenge-condition
 mutations. `npm run test:a11y` and `npm run test:claims` run the browser suites against the
 production build, including the Python Challenge.
 
 ## Build & Verify
 
-The suite includes **80 TypeScript assertions**, **5 Python-kit assertions plus live runner
+The suite includes **86 TypeScript assertions**, **18 Python-kit tests plus live runner
 trials**, browser claims and Challenge tests, accessibility checks, **10 pinned vectors
 re-derived by an independent implementation on every build**, **10 existing exhibit
-mutations**, and **14 Tier-A Challenge-condition mutations**.
+mutations**, and **31 Tier-A Challenge-condition mutations**.
 
-**The Challenge gate** (`e2e/challenge.spec.ts`, 9 tests) proves fresh exhaustive recoveries and
+**The Challenge gate** (`e2e/challenge.spec.ts`, 10 tests) proves fresh exhaustive recoveries and
 a fixed-PIN control in the real Pyodide Worker. It also covers the shared release and control
 order, lazy self-hosted runtime, legacy anchors, result retirement and no-op preservation,
 fresh run identifiers, duplicate active-run suppression, exceptions, wrong types, external
 timeout and recovery, runtime-load failure, oversized sharing, non-executing imported fragments,
-Further reading visibility and the lab-theme axe scan. Browser JavaScript and the dependency-free
-Python kit independently reproduce `python/fixtures/capture.json`, whose expected ChaCha20 bytes
-were derived with Node/OpenSSL rather than copied from either implementation.
+this game's quick reference, its info-once, batch-size and repeat refusals, Further reading
+visibility and the lab-theme axe scan. Browser JavaScript and the dependency-free Python kit
+independently reproduce `python/fixtures/capture.json`, whose expected ChaCha20 bytes were
+derived with Node/OpenSSL rather than copied from either implementation, and both play every
+case of `python/fixtures/refusals.json`, so the page and the kit refuse the same inputs with
+the same words.
 
 **Correctness, in three independent layers.**
 
@@ -349,10 +360,12 @@ corrupting one record's marker and re-running: the suite failed naming
 `M3-look-random-check-hardwired-to-pass` **while every test passed**, which is the right
 subject for a false record. Restored, the suite is green again.
 
-The Challenge has a separate machine-written `mutation-evidence-challenge.json`. Its 14 mutants
-cover the PIN space and width, output width, batch limit, decimal schema, duplicate and reused
-candidates, candidate accounting and budget, answer validation, exact equality, independent
-all-byte equality, and both conjuncts of the final win decision. Every mutant changed the
+The Challenge has a separate machine-written `mutation-evidence-challenge.json`. Its 31 mutants
+cover the PIN space and width, output width, batch and call limits, decimal schema, duplicate and
+reused candidates, candidate accounting and budget, answer validation, the nonce, output and call
+limit that `info()` gives out and its once-per-game rule, fresh and uniform PINs and fresh nonces, the result
+sentences, the refusal words shared with the kit, exact equality, independent all-byte
+equality, and both conjuncts of the final win decision. Every mutant changed the
 production artifact, failed its named focused assertion, and restored to the exact baseline hash.
 
 ## Further Reading

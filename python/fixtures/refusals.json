@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "about": "Every refusal of the PIN-recovery game, word for word. The page's test (src/challenge/pin-recovery.test.ts) and the kit's test (python/tests/test_kit.py) both play each case on the fixture game of capture.json. Bytes are written as on the wire: {\"__bytes__\": hex}. In \"calls\", every step but the last must succeed, unless it is marked \"refused\"; the last step must be refused with \"message\".",
+  "calls": [
+    {
+      "name": "info twice",
+      "calls": [
+        [
+          "info",
+          []
+        ],
+        [
+          "info",
+          []
+        ]
+      ],
+      "message": "Call oracle.info() only once in each game."
+    },
+    {
+      "name": "info with an argument",
+      "calls": [
+        [
+          "info",
+          "x"
+        ]
+      ],
+      "message": "Call oracle.info() with no argument."
+    },
+    {
+      "name": "info with a number",
+      "calls": [
+        [
+          "info",
+          1
+        ]
+      ],
+      "message": "Call oracle.info() with no argument."
+    },
+    {
+      "name": "derive with bytes, not a list",
+      "calls": [
+        [
+          "derive",
+          {
+            "__bytes__": "30303030"
+          }
+        ]
+      ],
+      "message": "oracle.derive(pins) needs a list of PINs, such as oracle.derive([b\"0000\", b\"0001\"])."
+    },
+    {
+      "name": "derive with text, not a list",
+      "calls": [
+        [
+          "derive",
+          "0000"
+        ]
+      ],
+      "message": "oracle.derive(pins) needs a list of PINs, such as oracle.derive([b\"0000\", b\"0001\"])."
+    },
+    {
+      "name": "derive with an empty list",
+      "calls": [
+        [
+          "derive",
+          []
+        ]
+      ],
+      "message": "oracle.derive(pins) needs a list of 1 to 256 PINs, but your list has 0."
+    },
+    {
+      "name": "a PIN as text",
+      "calls": [
+        [
+          "derive",
+          [
+            "0000"
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is text (a str)."
+    },
+    {
+      "name": "a PIN as None",
+      "calls": [
+        [
+          "derive",
+          [
+            null
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is None."
+    },
+    {
+      "name": "a PIN as True",
+      "calls": [
+        [
+          "derive",
+          [
+            true
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is True or False."
+    },
+    {
+      "name": "a PIN as a number",
+      "calls": [
+        [
+          "derive",
+          [
+            42
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is a number."
+    },
+    {
+      "name": "a PIN as a dict",
+      "calls": [
+        [
+          "derive",
+          [
+            {
+              "pin": 42
+            }
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is a dict."
+    },
+    {
+      "name": "a PIN of three bytes",
+      "calls": [
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "303030"
+            }
+          ]
+        ]
+      ],
+      "message": "Wrong length: oracle.derive(pins) item 1 must be exactly 4 bytes, but you sent 3."
+    },
+    {
+      "name": "a PIN of five bytes",
+      "calls": [
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "3030303030"
+            }
+          ]
+        ]
+      ],
+      "message": "Wrong length: oracle.derive(pins) item 1 must be exactly 4 bytes, but you sent 5."
+    },
+    {
+      "name": "a PIN with a letter",
+      "calls": [
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "30307830"
+            }
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1 must be four ASCII digits from 0 to 9, such as b\"0042\"."
+    },
+    {
+      "name": "a PIN with a space",
+      "calls": [
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "20313233"
+            }
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1 must be four ASCII digits from 0 to 9, such as b\"0042\"."
+    },
+    {
+      "name": "a byte above 255",
+      "calls": [
+        [
+          "derive",
+          [
+            [
+              48,
+              48,
+              48,
+              256
+            ]
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1: byte 3 is not a whole number from 0 to 255."
+    },
+    {
+      "name": "a byte that is not whole",
+      "calls": [
+        [
+          "derive",
+          [
+            [
+              48,
+              48,
+              48,
+              48.5
+            ]
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1: byte 3 is not a whole number from 0 to 255."
+    },
+    {
+      "name": "a byte that is True",
+      "calls": [
+        [
+          "derive",
+          [
+            [
+              48,
+              48,
+              true,
+              48
+            ]
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) item 1: byte 2 is not a whole number from 0 to 255."
+    },
+    {
+      "name": "the same PIN twice in one list",
+      "calls": [
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "30303031"
+            },
+            {
+              "__bytes__": "30303031"
+            }
+          ]
+        ]
+      ],
+      "message": "oracle.derive(pins) got the same PIN twice in one list. Send each PIN only once."
+    },
+    {
+      "name": "a PIN sent again",
+      "calls": [
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "30303031"
+            }
+          ]
+        ],
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "30303032"
+            },
+            {
+              "__bytes__": "30303031"
+            }
+          ]
+        ]
+      ],
+      "message": "The PIN 0001 was already sent in an earlier call. Send each PIN only once."
+    },
+    {
+      "name": "a PIN sent again as numbers",
+      "calls": [
+        [
+          "derive",
+          [
+            [
+              48,
+              48,
+              48,
+              49
+            ]
+          ]
+        ],
+        [
+          "derive",
+          [
+            {
+              "__bytes__": "30303031"
+            }
+          ]
+        ]
+      ],
+      "message": "The PIN 0001 was already sent in an earlier call. Send each PIN only once."
+    },
+    {
+      "name": "a call after a refusal",
+      "calls": [
+        [
+          "derive",
+          "0000",
+          "refused"
+        ],
+        [
+          "info",
+          []
+        ]
+      ],
+      "message": "This game has ended. Start a fresh game."
+    }
+  ],
+  "answers": [
+    {
+      "name": "the PIN as text",
+      "answer": "0427",
+      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is text (a str)."
+    },
+    {
+      "name": "the PIN as a number",
+      "answer": 427,
+      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is a number."
+    },
+    {
+      "name": "True",
+      "answer": true,
+      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is True or False."
+    },
+    {
+      "name": "a dict",
+      "answer": {
+        "pin": {
+          "__bytes__": "30343237"
+        }
+      },
+      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is a dict."
+    },
+    {
+      "name": "three bytes",
+      "answer": {
+        "__bytes__": "343237"
+      },
+      "message": "Wrong length: recover(oracle) result must be exactly 4 bytes, but you sent 3."
+    },
+    {
+      "name": "a letter",
+      "answer": {
+        "__bytes__": "30346137"
+      },
+      "message": "recover(oracle) result must be four ASCII digits from 0 to 9, such as b\"0042\"."
+    },
+    {
+      "name": "a minus sign",
+      "answer": {
+        "__bytes__": "2d343237"
+      },
+      "message": "recover(oracle) result must be four ASCII digits from 0 to 9, such as b\"0042\"."
+    },
+    {
+      "name": "a byte above 255",
+      "answer": [
+        48,
+        52,
+        50,
+        300
+      ],
+      "message": "recover(oracle) result: byte 3 is not a whole number from 0 to 255."
+    }
+  ],
+  "accepted_answers": [
+    {
+      "name": "bytes",
+      "answer": {
+        "__bytes__": "30343237"
+      },
+      "won": true
+    },
+    {
+      "name": "a list of numbers",
+      "answer": [
+        48,
+        52,
+        50,
+        55
+      ],
+      "won": true
+    },
+    {
+      "name": "a list of whole floats",
+      "answer": [
+        48.0,
+        52.0,
+        50.0,
+        55.0
+      ],
+      "won": true
+    },
+    {
+      "name": "another PIN",
+      "answer": {
+        "__bytes__": "30343238"
+      },
+      "won": false
+    },
+    {
+      "name": "the PIN without its leading zero, padded at the end",
+      "answer": {
+        "__bytes__": "34323730"
+      },
+      "won": false
+    }
+  ]
+}

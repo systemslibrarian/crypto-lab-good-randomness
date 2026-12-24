@@ -1,97 +1,199 @@
 {
-  "recordedAt": "2026-12-24T02:02:32.247Z",
+  "recordedAt": "2026-12-24T10:06:16.430Z",
   "source": "src/challenge/pin-recovery.ts",
-  "expectedMutationCount": 14,
+  "expectedMutationCount": 31,
   "baselinePassed": true,
-  "baselineArtifactSha256": "32300463aea6712e4d7305e22d6b9dbf5ace4c5828e22c257051bbcb1b046979",
-  "sourceSha256": "dfb02255e26c402da6ecfdce4cf2320767e8ad1b8a5736e0fc4e5af992ca980a",
+  "baselineArtifactSha256": "e68fe415b7a43e48d4ccd48f526de7ee41c6a8ba64fd74472f30ca3ef86c9bb7",
+  "sourceSha256": "bdafecef50e0609a2a96347e27dbf425adffc403a7f4cdf9c093712bdc357a7f",
   "mutations": [
     {
       "name": "candidate space reduced",
       "owner": "pins the 10,000-candidate budget and exact four-byte decimal answer schema",
-      "mutantArtifactSha256": "388d0fb6b5c5f2922ad6a010010d656a832a9663633f9da03a87db46e33f4f98",
+      "mutantArtifactSha256": "9614edaa916a2fb03d5a6f7152dcc22b2fd9294c9d3e896b9d7f8524144a2c98",
       "killed": true
     },
     {
       "name": "PIN width reduced",
       "owner": "pins the 10,000-candidate budget and exact four-byte decimal answer schema",
-      "mutantArtifactSha256": "5a9982b3bb11dbed226227e9659f6c52e169efa0b293aff4eb83ed1c02237ef6",
+      "mutantArtifactSha256": "5c45bd27c921460c4c60d56e38798f01c248fe9b943fb5049ade78d6b460f1d7",
       "killed": true
     },
     {
       "name": "batch limit reduced",
       "owner": "pins the 10,000-candidate budget and exact four-byte decimal answer schema",
-      "mutantArtifactSha256": "e56bfd2bc6e8b14d756b44fa3fcd6038dca67f61a74a9b17423de54c9cf00e3d",
+      "mutantArtifactSha256": "8f3947bfe686b201e3085e014c1dbdd000d03dcfac315b593cd04849b342df8a",
       "killed": true
     },
     {
       "name": "observed output shortened",
       "owner": "pins the 10,000-candidate budget and exact four-byte decimal answer schema",
-      "mutantArtifactSha256": "a4e5e6289f468931b5e1b0841a10ae334e59037798103f6b807087645ea0b93f",
+      "mutantArtifactSha256": "03a89969bfd7a4e7cea0eda7c3d37152497f989392fe07db13cb7a551d9b1819",
       "killed": true
     },
     {
       "name": "non-decimal four-byte PIN accepted",
       "owner": "enforces strict batched calls, uniqueness and budget",
-      "mutantArtifactSha256": "3013bb3ca3a1637780da9d6665e525db9ebfcbcb8d7bad32f5412669bbc6567e",
+      "mutantArtifactSha256": "ad17c09d02bd02e056fa0dd89b8f30433e3737ddbfaa885841b3a31c6d9aceae",
       "killed": true
     },
     {
       "name": "duplicate candidate condition inverted",
       "owner": "accepts exhaustive recovery and rejects a fixed control",
-      "mutantArtifactSha256": "da0fcf3a3d3fb7193b99145967348d8008368009164987006d989357e7cc2874",
+      "mutantArtifactSha256": "e1b7e0ab47eb0fccc7cef6675e2596d54120c9116a248b88ea724ef28f88c1bd",
       "killed": true
     },
     {
       "name": "candidate reuse accepted across calls",
       "owner": "enforces strict batched calls, uniqueness and budget",
-      "mutantArtifactSha256": "78f52f2429adc2c49548e2a4c97a433e8fe7985cdce57c06135e2d0174a07165",
+      "mutantArtifactSha256": "31ed71ccd6d3ef9d28c4677253e48ad6024591921266f19b72fdbd4d04dec253",
       "killed": true
     },
     {
       "name": "candidate budget reduced",
       "owner": "enforces strict batched calls, uniqueness and budget",
-      "mutantArtifactSha256": "2f07684ad8e2819b7073f5d1d6026b0bc6e72e36214b0efcc465a443af8e4bd8",
+      "mutantArtifactSha256": "971ad9554fdbd6822050f70e4eb727bb0d65c91f5a5c0aee970fb7680c82529c",
       "killed": true
     },
     {
       "name": "batched candidates charged as one query",
       "owner": "enforces strict batched calls, uniqueness and budget",
-      "mutantArtifactSha256": "beb916c8c31b859c32f38fdf71bf5b446cdcf3e4c0856a5471db8fbcbc218310",
+      "mutantArtifactSha256": "e832a0d7f3d05b1f51c544ca96b9993504d2e6ae82f5618eff056417660e37e5",
       "killed": true
     },
     {
       "name": "answer decimal validation removed",
       "owner": "pins the 10,000-candidate budget and exact four-byte decimal answer schema",
-      "mutantArtifactSha256": "2938ac55a4218372e8e7a77b4a8c8feb348f92b9355a03ba948ff5ec4475ff12",
+      "mutantArtifactSha256": "3f2f93cf64990767324b49c536076cbe73cced17a69a192690919c8bb232d8bb",
       "killed": true
     },
     {
       "name": "exact PIN comparison inverted",
       "owner": "requires exact PIN equality and an independent 32-byte rederivation",
-      "mutantArtifactSha256": "11b69b4ff9305c909c69589680c496e2af35987ba3e65ff5034e2476dfff68b4",
+      "mutantArtifactSha256": "865ccc3ae7a8d23306dd1500467a45dcae65dd2abe32016d7952a4b34246819d",
       "killed": true
     },
     {
       "name": "independent output byte comparison inverted",
       "owner": "requires exact PIN equality and an independent 32-byte rederivation",
-      "mutantArtifactSha256": "58ea7d31ed722b0347b5687acdd2dcc32c69a8cbe01b1edcafc64e109ffe9925",
+      "mutantArtifactSha256": "8c47f49d6d60de47763e6db29787ef2308e76317c1a539b9b2a682a9de856843",
       "killed": true
     },
     {
       "name": "independent output condition removed from win",
       "owner": "requires exact PIN equality and an independent 32-byte rederivation",
-      "mutantArtifactSha256": "41f6fe8fc4c5668c54ff9c84b32a5237b77b4ff566bfba3df174565c349fd4cf",
+      "mutantArtifactSha256": "ed7d484f840a47c987ed8c60f3b1b63cabac9c2c501b085280367e39ebbb1f72",
       "killed": true
     },
     {
       "name": "exact PIN condition removed from win",
       "owner": "requires exact PIN equality and an independent 32-byte rederivation",
-      "mutantArtifactSha256": "211b113461d6fb901b357fd9745c2073d25c93be041e484750cfecf8caf67282",
+      "mutantArtifactSha256": "019700520dafa79b7199f8e69f5ae8c68d42033e29ce810fb503e7f17337d7c4",
+      "killed": true
+    },
+    {
+      "name": "call limit raised",
+      "owner": "pins the 10,000-candidate budget and exact four-byte decimal answer schema",
+      "mutantArtifactSha256": "23584b4a9f8930284cb1b3e45583b19c8a8ba78b6080ebcef27b4e3003ca55b8",
+      "killed": true
+    },
+    {
+      "name": "call limit not enforced",
+      "owner": "allows at most 1,000 derive calls in one game",
+      "mutantArtifactSha256": "1cdf8031427d231583dac219f9b843695c04004c61d79f69654fa316acc092cd",
+      "killed": true
+    },
+    {
+      "name": "batch of 257 accepted",
+      "owner": "enforces strict batched calls, uniqueness and budget",
+      "mutantArtifactSha256": "d4532c185271be5ebfd7199707b8625691079c1c88697e0d965d9274d31268d6",
+      "killed": true
+    },
+    {
+      "name": "empty batch accepted",
+      "owner": "refuses every misuse in the shared fixture with the same words as the kit",
+      "mutantArtifactSha256": "60993d3f8d12a2748dfb70a4945dbc76c181ea63fbeeeb6d0f3c877ed90c33f1",
+      "killed": true
+    },
+    {
+      "name": "info allowed twice",
+      "owner": "info() discloses only the public values, once per game",
+      "mutantArtifactSha256": "3309cd7cd6dbfab646957270a69c1a5481ce09e5c5f7a536f65fbd02d92dba6d",
+      "killed": true
+    },
+    {
+      "name": "shared public limit speaks first",
+      "owner": "info() discloses only the public values, once per game",
+      "mutantArtifactSha256": "c8030b9c0b9fd0ad3068b15e1e922f7859547814e67668031e76f598670b696b",
+      "killed": true
+    },
+    {
+      "name": "info argument accepted",
+      "owner": "enforces strict batched calls, uniqueness and budget",
+      "mutantArtifactSha256": "0edb5587a1ec2499df6d3d66bbcdf9f8e60452df1b448b4c2f5a74e2bab827e6",
+      "killed": true
+    },
+    {
+      "name": "info discloses a wrong nonce",
+      "owner": "info() discloses only the public values, once per game",
+      "mutantArtifactSha256": "d29e0501179f5134cb637d5886cb67d7d20875c90e62fb20abbb0d0ac75ad56e",
+      "killed": true
+    },
+    {
+      "name": "info discloses a wrong observation",
+      "owner": "info() discloses only the public values, once per game",
+      "mutantArtifactSha256": "6ada5ca01b1ea72dda566c59f7fe13748cf1ec3860b6eeb9fea759664db0a4c1",
+      "killed": true
+    },
+    {
+      "name": "info call limit misreported",
+      "owner": "info() discloses only the public values, once per game",
+      "mutantArtifactSha256": "2a5b894f8aad2e66aa00f0b3466f672979900a1339863cb703d8827590848e7e",
+      "killed": true
+    },
+    {
+      "name": "fixed secret PIN",
+      "owner": "draws a fresh uniform PIN and a fresh nonce for every game",
+      "mutantArtifactSha256": "7e1d9f4dd684541b283a2e34808eab3865627891cf02ce4c2a5e07cdc411a0ed",
+      "killed": true
+    },
+    {
+      "name": "fixed nonce",
+      "owner": "draws a fresh uniform PIN and a fresh nonce for every game",
+      "mutantArtifactSha256": "f9a89affec2ef7395dc547f5e4ab8d12aa6495faf3881e0bae9b43848abb81f2",
+      "killed": true
+    },
+    {
+      "name": "biased PIN sampling",
+      "owner": "draws a fresh uniform PIN and a fresh nonce for every game",
+      "mutantArtifactSha256": "7f0b8dec59715a427fa3e07405999ade898a884def364e5b659afdf1dc0cbac2",
+      "killed": true
+    },
+    {
+      "name": "wrong PIN explained as a mismatch",
+      "owner": "explains each result in plain words",
+      "mutantArtifactSha256": "2dff7dea5488d9497d878fd425724f0d8c676727d7942b731e995f272010e470",
+      "killed": true
+    },
+    {
+      "name": "PIN count dropped from a wrong PIN",
+      "owner": "explains each result in plain words",
+      "mutantArtifactSha256": "d8c4916e8fe29ca98daac69461847bd71601c57e63d770a3fc4835fc9f4dd127",
+      "killed": true
+    },
+    {
+      "name": "Python type message replaced by the shared one",
+      "owner": "refuses every misuse in the shared fixture with the same words as the kit",
+      "mutantArtifactSha256": "615f4f715607c8b45e886e895c794cc57b50a61dd2ef383ad1d6d0c9f1c0757d",
+      "killed": true
+    },
+    {
+      "name": "repeat message names the wrong PIN",
+      "owner": "refuses every misuse in the shared fixture with the same words as the kit",
+      "mutantArtifactSha256": "e1d4dc8c14716e8b68c6f8cad4c2e920feaca4cb03c2ed21932e2074dd479d23",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "32300463aea6712e4d7305e22d6b9dbf5ace4c5828e22c257051bbcb1b046979",
+  "restoredArtifactSha256": "e68fe415b7a43e48d4ccd48f526de7ee41c6a8ba64fd74472f30ca3ef86c9bb7",
   "allKilled": true
 }
