@@ -107,6 +107,9 @@ body {
   --student-alarm-bg: color-mix(in srgb, var(--bad) 12%, var(--surface));
   --student-alarm-ink: var(--text);
   --student-mono: var(--mono);
+  --student-display: var(--sans);
+  /* The loaded panel is filled, so its text needs room inside its edges. */
+  padding: clamp(1rem, 3vw, 1.5rem);
 }
 
 #app {
