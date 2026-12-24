@@ -355,8 +355,11 @@ class Runner:
         return message
 
     def _send(self, message):
-        self.process.stdin.write(json.dumps(message) + "\n")
-        self.process.stdin.flush()
+        try:
+            self.process.stdin.write(json.dumps(message) + "\n")
+            self.process.stdin.flush()
+        except OSError:  # the program ended its process between two messages
+            raise self._stop("Your program ended its Python process. Return the PIN instead.") from None
 
     def play(self, game):
         """Run the program once against `game` and return the game's Outcome."""

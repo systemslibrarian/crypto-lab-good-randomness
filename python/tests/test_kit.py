@@ -319,6 +319,19 @@ class RunnerTests(unittest.TestCase):
         with mock.patch.object(lab, "derive_pin", side_effect=slow):
             self.assertTrue(play(program('oracle.derive([b"0427"])\nreturn b"0427"'), game, time_limit=0.5).won)
 
+    def test_a_program_that_ends_its_process_stops_the_batch(self) -> None:
+        with self.assertRaises(run_game.GameStopped) as stopped:
+            play(program("import os\nos._exit(0)"), fixture_game())
+        self.assertIn("ended its Python process", str(stopped.exception))
+        # This one answers the first game and ends the process before the second.
+        later = program("import os, threading\nthreading.Timer(0.3, os._exit, (0,)).start()\nreturn b'0000'")
+        with run_game.Runner(later) as runner:
+            self.assertFalse(runner.play(fixture_game()).won)
+            runner.process.wait(timeout=30)
+            with self.assertRaises(run_game.GameStopped) as stopped:
+                runner.play(fixture_game())
+        self.assertIn("ended its Python process", str(stopped.exception))
+
     def test_run_game_as_a_command(self) -> None:
         def run(path, *extra):
             return subprocess.run(

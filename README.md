@@ -212,7 +212,7 @@ production build, including the Python Challenge.
 
 ## Build & Verify
 
-The suite includes **86 TypeScript assertions**, **18 Python-kit tests plus live runner
+The suite includes **86 TypeScript assertions**, **19 Python-kit tests plus live runner
 trials**, browser claims and Challenge tests, accessibility checks, **10 pinned vectors
 re-derived by an independent implementation on every build**, **10 existing exhibit
 mutations**, and **31 Tier-A Challenge-condition mutations**.
