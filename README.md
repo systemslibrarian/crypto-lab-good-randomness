@@ -411,6 +411,19 @@ Also owed to the catalog, and not done from here: the card itself, the
 
 <!-- END GENERATED RELATED DEMOS -->
 
+### How the related labs connect to this one
+
+- **Entropy Collapse** — the same
+  failure on real machines: restore one DRBG state onto two and watch both emit identical secrets.
+- **Corrupted Oracle** — a
+  generator sabotaged on purpose, beside two honest ones.
+- **DRBG Arena** — how the approved
+  generators are actually built, seed through reseed.
+- **Noise to Numbers** — where the
+  first unguessable bits come from, and how a physical source is assessed.
+- **Locks and Keys** — what the keys
+  are then used for.
+
 ---
 
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
