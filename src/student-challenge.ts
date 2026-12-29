@@ -14,6 +14,7 @@ import {
   PIN_SPACE,
   createPinRecoveryChallenge,
 } from './challenge/pin-recovery.js';
+import { HINTS } from './challenge-hints.js';
 import { withReading } from './reading.js';
 
 export const PYTHON_STARTER = starter;
@@ -66,6 +67,7 @@ const exercise: StudentExercise<Uint8Array> = {
     explanation:
       `The program makes all ${PINS} PINs from 0000 to 9999, with the leading zeros, and sends them ${BATCH_LIMIT} at a time (40 calls). A program that computes SHA-256 and ChaCha20 itself does the same search without the game's help. The PIN whose ${OUTPUT_BYTES} output bytes are the observed bytes is the secret PIN. SHA-256 makes each key 256 bits long, but there are still only ${PINS} possible keys, one for each PIN. With Source A, the browser's random source, the key is 256 random bits, so there is no short list of starting points to try.`,
   },
+  hints: HINTS['good-randomness-pin-recovery'],
   createGame: () => createPinRecoveryChallenge(),
 };
 
